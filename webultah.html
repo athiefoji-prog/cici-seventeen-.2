@@ -1,0 +1,480 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Selamat Ulang Tahun Sayangku 💕</title>
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        body {
+            font-family: 'Poppins', sans-serif;
+            background: linear-gradient(135deg, #667eea 0%, #764ba2 50%, #f093fb 100%);
+            min-height: 100vh;
+            overflow-x: hidden;
+            position: relative;
+        }
+
+        /* Dekorasi Background */
+        .decorations {
+            position: fixed;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            pointer-events: none;
+            z-index: 1;
+        }
+
+        .balloon {
+            position: absolute;
+            font-size: 3rem;
+            animation: float 6s ease-in-out infinite;
+        }
+
+        .balloon:nth-child(1) { top: 10%; left: 10%; animation-delay: 0s; }
+        .balloon:nth-child(2) { top: 20%; right: 15%; animation-delay: 2s; }
+        .balloon:nth-child(3) { bottom: 20%; left: 20%; animation-delay: 4s; }
+        .balloon:nth-child(4) { top: 60%; right: 10%; animation-delay: 1s; }
+
+        @keyframes float {
+            0%, 100% { transform: translateY(0px) rotate(0deg); }
+            50% { transform: translateY(-20px) rotate(5deg); }
+        }
+
+        .party-hat {
+            position: absolute;
+            font-size: 4rem;
+            animation: bounce 3s infinite;
+        }
+
+        .party-hat:nth-child(5) { top: 5%; left: 70%; }
+        .party-hat:nth-child(6) { bottom: 10%; right: 60%; animation-delay: 1s; }
+
+        @keyframes bounce {
+            0%, 20%, 50%, 80%, 100% { transform: translateY(0); }
+            40% { transform: translateY(-15px); }
+            60% { transform: translateY(-8px); }
+        }
+
+        .garland {
+            position: absolute;
+            font-size: 2rem;
+            animation: sway 4s ease-in-out infinite;
+        }
+
+        .garland:nth-child(7) { top: 30%; left: 5%; animation-delay: 0s; }
+        .garland:nth-child(8) { top: 40%; right: 5%; animation-delay: 2s; }
+
+        @keyframes sway {
+            0%, 100% { transform: rotate(-2deg); }
+            50% { transform: rotate(2deg); }
+        }
+
+        .container {
+            max-width: 1200px;
+            margin: 0 auto;
+            padding: 20px;
+            position: relative;
+            z-index: 10;
+        }
+
+        /* Section Kue */
+        .cake-section {
+            text-align: center;
+            padding: 80px 0;
+        }
+
+        .cake-container {
+            perspective: 1000px;
+        }
+
+        .cake {
+            position: relative;
+            display: inline-block;
+            transform-style: preserve-3d;
+        }
+
+        /* Lapisan Kue Bertumpuk */
+        .layer {
+            position: absolute;
+            left: 50%;
+            transform: translateX(-50%);
+            border-radius: 20px;
+            box-shadow: 0 10px 30px rgba(0,0,0,0.3);
+        }
+
+        .layer-1 {
+            width: 280px;
+            height: 60px;
+            background: linear-gradient(45deg, #ff9a56, #ff6b35);
+            bottom: 0;
+            z-index: 4;
+            animation: glow 2s infinite alternate;
+        }
+
+        .layer-2 {
+            width: 240px;
+            height: 55px;
+            background: linear-gradient(45deg, #feca57, #ff9ff3);
+            bottom: 65px;
+            z-index: 3;
+        }
+
+        .layer-3 {
+            width: 200px;
+            height: 50px;
+            background: linear-gradient(45deg, #48dbfb, #0abde3);
+            bottom: 125px;
+            z-index: 2;
+        }
+
+        .layer-4 {
+            width: 160px;
+            height: 45px;
+            background: linear-gradient(45deg, #ffecd2, #fcb69f);
+            bottom: 180px;
+            z-index: 1;
+        }
+
+        @keyframes glow {
+            0% { box-shadow: 0 10px 30px rgba(0,0,0,0.3); }
+            100% { box-shadow: 0 10px 50px rgba(255,107,107,0.6); }
+        }
+
+        /* Lilin */
+        .candle {
+            position: absolute;
+            width: 12px;
+            height: 50px;
+            background: linear-gradient(to top, #f39c12, #f1c40f);
+            border-radius: 6px 6px 2px 2px;
+            top: -60px;
+            transition: all 0.3s ease;
+            box-shadow: 0 2px 10px rgba(0,0,0,0.3);
+        }
+
+        .candle::before {
+            content: '';
+            position: absolute;
+            top: -12px;
+            left: 50%;
+            transform: translateX(-50%);
+            width: 16px;
+            height: 16px;
+            background: radial-gradient(circle, #ff6b35 30%, #ff8e53 60%, transparent 70%);
+            border-radius: 50% 50% 50% 0;
+            box-shadow: 0 0 12px #ff6b35;
+            animation: flame-flicker 0.3s infinite alternate;
+        }
+
+        @keyframes flame-flicker {
+            0% { transform: translateX(-50%) scale(1) rotate(-1deg); opacity: 1; }
+            100% { transform: translateX(-50%) scale(1.1) rotate(1deg); opacity: 0.9; }
+        }
+
+        .candle.blow-out {
+            background: #bdc3c7;
+        }
+
+        .candle.blow-out::before {
+            display: none;
+        }
+
+        .candle:nth-child(1) { left: 15%; }
+        .candle:nth-child(2) { left: 35%; }
+        .candle:nth-child(3) { left: 50%; }
+        .candle:nth-child(4) { left: 65%; }
+        .candle:nth-child(5) { left: 85%; }
+
+        .blow-btn {
+            background: linear-gradient(45deg, #a8edea, #fed6e3);
+            color: #2c3e50;
+            border: none;
+            padding: 18px 50px;
+            font-size: 22px;
+            font-weight: bold;
+            border-radius: 50px;
+            cursor: pointer;
+            margin-top: 40px;
+            box-shadow: 0 15px 35px rgba(168,237,234,0.4);
+            transition: all 0.3s;
+            text-shadow: 1px 1px 2px rgba(255,255,255,0.8);
+        }
+
+        .blow-btn:hover {
+            transform: translateY(-3px);
+            box-shadow: 0 20px 45px rgba(168,237,234,0.6);
+        }
+
+        /* Section Ucapan */
+        .message-section {
+            background: rgba(255,255,255,0.95);
+            margin: 60px 20px;
+            padding: 50px;
+            border-radius: 30px;
+            box-shadow: 0 25px 70px rgba(0,0,0,0.15);
+            text-align: center;
+            backdrop-filter: blur(15px);
+            border: 1px solid rgba(255,255,255,0.3);
+        }
+
+        .message-title {
+            font-size: 3.5rem;
+            background: linear-gradient(45deg, #ff6b6b, #4ecdc4, #45b7d1);
+            -webkit-background-clip: text;
+            -webkit-text-fill-color: transparent;
+            margin-bottom: 25px;
+            animation: rainbow 3s infinite;
+        }
+
+        @keyframes rainbow {
+            0% { filter: hue-rotate(0deg); }
+            100% { filter: hue-rotate(360deg); }
+        }
+
+        .message-text {
+            font-size: 1.4rem;
+            color: #2c3e50;
+            line-height: 1.8;
+            margin-bottom: 25px;
+        }
+
+        .highlight {
+            color: #e74c3c;
+            font-size: 1.6rem;
+            font-weight: bold;
+        }
+
+        /* Gallery */
+        .gallery-section {
+            margin: 80px 20px;
+        }
+
+        .gallery-title {
+            text-align: center;
+            font-size: 3rem;
+            color: white;
+            text-shadow: 3px 3px 6px rgba(0,0,0,0.5);
+            margin-bottom: 50px;
+        }
+
+        .gallery-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(320px, 1fr));
+            gap: 25px;
+        }
+
+        .photo-frame {
+            position: relative;
+            border-radius: 25px;
+            overflow: hidden;
+            box-shadow: 0 25px 50px rgba(0,0,0,0.3);
+            transition: all 0.5s ease;
+            cursor: pointer;
+        }
+
+        .photo-frame:hover {
+            transform: translateY(-15px) rotate(2deg);
+            box-shadow: 0 35px 70px rgba(0,0,0,0.4);
+        }
+
+        .photo-frame img {
+            width: 100%;
+            height: 280px;
+            object-fit: cover;
+            transition: transform 0.6s ease;
+        }
+
+        .photo-frame:hover img {
+            transform: scale(1.1);
+        }
+
+        /* Closing */
+        .closing-section {
+            background: rgba(255,255,255,0.95);
+            margin: 80px 20px;
+            padding: 60px;
+            border-radius: 30px;
+            text-align: center;
+            box-shadow: 0 25px 70px rgba(0,0,0,0.15);
+            backdrop-filter: blur(15px);
+        }
+
+        .closing-title {
+            font-size: 2.8rem;
+            color: #e74c3c;
+            margin-bottom: 25px;
+        }
+
+        .closing-text {
+            font-size: 1.4rem;
+            color: #2c3e50;
+            line-height: 1.8;
+        }
+
+        .hearts {
+            font-size: 3rem;
+            margin: 20px 0;
+            animation: heartbeat 1.5s infinite;
+        }
+
+        @keyframes heartbeat {
+            0% { transform: scale(1); }
+            50% { transform: scale(1.2); }
+            100% { transform: scale(1); }
+        }
+
+        /* Responsif */
+        @media (max-width: 768px) {
+            .cake { transform: scale(0.8); }
+            .message-title { font-size: 2.5rem; }
+            .gallery-grid { grid-template-columns: 1fr; }
+        }
+
+        /* Smoke Effect */
+        .smoke {
+            position: absolute;
+            top: 50%;
+            left: 50%;
+            transform: translate(-50%, -50%);
+            width: 300px;
+            height: 300px;
+            pointer-events: none;
+        }
+
+        .smoke-particle {
+            position: absolute;
+            background: rgba(255,255,255,0.8);
+            border-radius: 50%;
+            animation: smoke-rise 2s infinite;
+        }
+
+        @keyframes smoke-rise {
+            0% {
+                opacity: 1;
+                transform: scale(0) translateY(0);
+            }
+            100% {
+                opacity: 0;
+                transform: scale(4) translateY(-150px);
+            }
+        }
+    </style>
+</head>
+<body>
+    <!-- Dekorasi Background -->
+    <div class="decorations">
+        <div class="balloon">🎈</div>
+        <div class="balloon">🎈</div>
+        <div class="balloon">🎈</div>
+        <div class="balloon">🎈</div>
+        <div class="party-hat">🎩</div>
+        <div class="party-hat">🎩</div>
+        <div class="garland">🎀</div>
+        <div class="garland">🎀</div>
+    </div>
+
+    <div class="container">
+        <!-- Section Kue -->
+        <section class="cake-section">
+            <div class="cake-container">
+                <div class="cake" id="cake">
+                    <!-- Lapisan Kue Bertumpuk -->
+                    <div class="layer layer-3"></div>
+                    <div class="layer layer-4"></div>
+                    
+                    <!-- Lilin -->
+                    <div class="candle" id="candle1"></div>
+                    <div class="candle" id="candle2"></div>
+                    <div class="candle" id="candle3"></div>
+                    <div class="candle" id="candle4"></div>
+                    <div class="candle" id="candle5"></div>
+                </div>
+            </div>
+            
+            <h1 style="font-size: 2.8rem; color: white; text-shadow: 3px 3px 8px rgba(0,0,0,0.6); margin: 30px 0;">
+                🎂 Tiup Lilin Ulang Tahunmu! 🎂
+            </h1>
+            <button class="blow-btn" onclick="blowCandles()">
+                💨 TIUP LILIN 💨
+            </button>
+            <div class="smoke" id="smoke"></div>
+        </section>
+
+        <!-- Section Ucapan -->
+        <section class="message-section">
+            <h1 class="message-title">🎉 SELAMAT ULANG TAHUN! 🎉</h1>
+            <p class="message-text">
+                Sayangku <span class="highlight">[MASUKKAN NAMA PACAR]</span>,<br><br>
+                Selamat ulang tahun yang penuh kebahagiaan! 🎈✨<br>
+                Setiap momen bersamamu adalah kenangan indah yang tak ternilai. 
+                Semoga tahun ini semua impianmu menjadi kenyataan, 
+                selalu sehat, dan bahagia selamanya bersamaku ya 💕
+            </p>
+        </section>
+
+        <!-- Gallery Foto -->
+        <section class="gallery-section">
+            <h2 class="gallery-title">💑 Kenangan Manis Kita 💑</h2>
+            <div class="gallery-grid">
+                <div class="photo-frame">
+                    <img src="cici atip 3.jpg" alt="Kenangan 1">
+                </div>
+                <div class="photo-frame">
+                    <img src="cici atip 4.jpg" alt="Kenangan 2">
+                </div>
+                <div class="photo-frame">
+                    <img src="cic atip 5.jpg" alt="Kenangan 3">
+                </div>
+                <div class="photo-frame">
+                    <img src="cici atip 6.jpg" alt="Kenangan 4">
+                </div>
+                <div class="photo-frame">
+                    <img src="cici ati p.jpg" alt="Kenangan 5">
+                </div>
+                <div class="photo-frame">
+                    <img src="cici atip 7.jpg" alt="Kenangan 6">
+                </div>
+            </div>
+        </section>
+
+        <!-- Section Penutup -->
+        <section class="closing-section">
+            <h2 class="closing-title">💖 Pesan Penutup 💖</h2>
+            <div class="hearts">💕💕💕</div>
+            <p class="closing-text">
+                Kamu adalah cahaya dalam hidupku, alasan aku tersenyum setiap hari. 
+                Terima kasih telah memilihku menjadi bagian dari perjalananmu. 
+                Aku berjanji akan selalu mencintaimu, 
+                mendukungmu, dan membuatmu bahagia selamanya.<br><br>
+                
+                <strong>Happy Birthday My Love! 
+                I Love You More Than Yesterday, 
+                But Not As Much As Tomorrow 💕</strong>
+            </p>
+        </section>
+    </div>
+
+    <script>
+        // Fungsi tiup lilin
+        function blowCandles() {
+            const candles = document.querySelectorAll('.candle');
+            const smoke = document.getElementById('smoke');
+            const btn = event.target;
+
+            // Matikan semua lilin
+            candles.forEach((candle, index) => {
+                setTimeout(() => {
+                    candle.classList.add('blow-out');
+                }, index * 100)
+            });
+
+            // Efek asap
+            createSmokeEffect(smoke);
+
+            // Animasi kue bergoyang
